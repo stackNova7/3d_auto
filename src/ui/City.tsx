@@ -173,10 +173,10 @@ function Stop({ p, left, last }: { p: Place; left: boolean; last: boolean }) {
 }
 
 function Fare() {
-  const here = useApp((s) => s.place === 'post')
+  const here = useApp((s) => s.place === 'post'), km = useKm()
   return (
     <div className="end">
-      <p>{here ? `Your fare came to ₹${fare(meter.km).toFixed(2)}. The ride is on me.` : 'The ride is on me.'}</p>
+      <p>{here ? `Your fare came to ₹${fare(km).toFixed(2)}. The ride is on me.` : 'The ride is on me.'}</p>
       <div className="links">
         <button type="button" className="btn" onClick={() => drive.start()}>Take the wheel</button>
         <button type="button" className="btn" onClick={() => goTo('top')}>Ride again from the start</button>
@@ -206,12 +206,18 @@ function Digits({ text }: { text: string }) {
   )
 }
 
-function Meter() {
+/** Distance in tenths of a kilometre, shared by the meter and the final fare so both always agree. */
+function useKm() {
   const [km, setKm] = useState(meter.km)
   useEffect(() => {
     const t = setInterval(() => setKm(Math.round(meter.km * 10) / 10), 120)
     return () => clearInterval(t)
   }, [])
+  return km
+}
+
+function Meter() {
+  const km = useKm()
   const f = fare(km).toFixed(2)
   return (
     <div className="meter" aria-label={`Fare ${f} rupees, ${km.toFixed(1)} kilometres`} role="group">

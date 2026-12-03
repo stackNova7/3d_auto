@@ -1,5 +1,9 @@
 # Deepak Kumar, 3D portfolio
 
+**Live site: [portfolio-auto-teal.vercel.app](https://portfolio-auto-teal.vercel.app/)**
+
+[![A toy Bengaluru seen from behind an auto-rickshaw](public/og.jpg)](https://portfolio-auto-teal.vercel.app/)
+
 Ride an auto-rickshaw through a toy Bengaluru. Scroll for the tour, or take the wheel and drive. Eight stops, from sunrise to night.
 
 ## Run
@@ -24,7 +28,7 @@ npm run preview  # serve the build
 | Cards, bar and buttons | `src/ui`, `src/styles.css` |
 | The letters of the name | `npm run letters` |
 
-Add `#page` to the address for the same content as a plain, printable page.
+Add [`#page`](https://portfolio-auto-teal.vercel.app/#page) to the address for the same content as a plain, printable page.
 
 ## How it stays quick
 
